@@ -58,6 +58,15 @@ spec:
     profile: ambient
     global:
       platform: k3s
+    # k3s rewrites its flannel conflist on every start, dropping the chained istio-cni plugin, so pods
+    # sandboxed at boot skip ambient enrollment and the startup scan never retries them. An Istio-owned
+    # conflist survives that, so boot-time CNI ADDs fail until ztunnel is up and kubelet retries them.
+    # https://github.com/istio/istio/issues/60882
+    istioOwnedCNIConfig: true
+    ambient:
+      # Without retries, one failed API lookup at CNI ADD treats an ambient pod as non-ambient and lets it
+      # start outside the mesh. With retries, the lookup fails the ADD instead, so kubelet retries the sandbox.
+      enableAmbientDetectionRetry: true
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
