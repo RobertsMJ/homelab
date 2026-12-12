@@ -48,7 +48,7 @@ spec:
           #   memory: 256Mi
     prometheus:
       prometheusSpec:
-        retention: 24h
+        retention: 7d
         storageSpec:
           volumeClaimTemplate:
             spec:
@@ -56,7 +56,7 @@ spec:
               accessModes: ["ReadWriteOnce"]
               resources:
                 requests:
-                  storage: 5Gi
+                  storage: 10Gi
         resources:
           requests:
             cpu: 100m

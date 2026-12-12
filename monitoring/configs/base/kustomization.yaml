@@ -7,3 +7,4 @@ resources:
   - ./flux
   - ./nats
   - ./istio
+  - ./node
